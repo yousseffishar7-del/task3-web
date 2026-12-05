@@ -1,0 +1,545 @@
+/*
+ * style.css
+ * ------------------------------------------------------------
+ * Styles for all pages: theme colours first, then one section per part
+ * of the app.
+ */
+
+/* ---------- 1. Theme variables (change these to restyle the whole app) ---------- */
+:root {
+  --color-bg: #eef5f4;
+  --color-surface: #ffffff;
+  --color-primary: #0f766e;
+  --color-primary-dark: #115e59;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #d1d5db;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+
+  /* Password strength colours (used in section 4) */
+  --color-weak: #dc2626;
+  --color-medium: #f59e0b;
+  --color-strong: #16a34a;
+
+  --radius: 8px;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- 2. Reset and base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.5rem;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+/* ---------- 3. Login / signup pages ---------- */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.subtitle {
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="password"] {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* A field with a mistake gets a red border */
+input.invalid {
+  border-color: var(--color-error);
+  background: #fef2f2;
+}
+
+/* "Show password" line and the small hint under a field */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.hint {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.form-message {
+  min-height: 1.2rem;
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+
+.form-message.error {
+  color: var(--color-error);
+}
+
+.form-message.success {
+  color: var(--color-success);
+}
+
+.switch-link {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- 4. Password strength meter ---------- */
+.strength-meter {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--color-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.strength-bar-fill {
+  height: 100%;
+  width: 0%;                   /* JavaScript changes this width */
+  background: var(--color-muted);
+  transition: width 0.25s ease;
+}
+
+.strength-text {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+/* The bar and the label change colour with the class that signup.js sets */
+.strength-meter.weak .strength-bar-fill {
+  background: var(--color-weak);
+}
+
+.strength-meter.medium .strength-bar-fill {
+  background: var(--color-medium);
+}
+
+.strength-meter.strong .strength-bar-fill {
+  background: var(--color-strong);
+}
+
+.strength-meter.weak .strength-text {
+  color: var(--color-weak);
+}
+
+.strength-meter.medium .strength-text {
+  color: #b45309;
+}
+
+.strength-meter.strong .strength-text {
+  color: var(--color-strong);
+}
+
+.strength-feedback {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+/* ---------- 5. Chat page ---------- */
+.chat-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  height: 100vh;
+}
+
+.sidebar {
+  background: #111827;
+  color: #e5e7eb;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sidebar h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin-top: 1rem;
+}
+
+.current-user {
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.user-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.user-item {
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+}
+
+.user-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* A very long username is cut off with "..." instead of pushing the badge out */
+.user-item span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-item:hover {
+  background: #1f2937;
+}
+
+/* The button that opens the sidebar is hidden on large screens */
+.menu-btn {
+  display: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.status {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* One message bubble (created by js/chat.js) */
+.message {
+  max-width: 70%;
+  background: var(--color-surface);
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  align-self: flex-start;
+}
+
+/* Messages sent by the logged in user go on the right */
+.message.mine {
+  align-self: flex-end;
+  background: #ccfbf1;
+}
+
+.message-meta {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin-bottom: 0.2rem;
+}
+
+.message-sender {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.message-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.message-form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.message-form input {
+  flex: 1;
+}
+
+.message-form .btn-primary {
+  width: auto;
+}
+
+/* ---------- 6. Small screens ---------- */
+@media (max-width: 700px) {
+  .chat-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  /* Opened with the Menu button: the sidebar covers part of the screen */
+  .sidebar.open {
+    display: flex;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 240px;
+    z-index: 10;
+    padding-top: 3.5rem;
+  }
+
+  .menu-btn {
+    display: inline-block;
+  }
+
+  /* Keep the button reachable so the sidebar can be closed again */
+  .sidebar.open + .chat-main .menu-btn {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 11;
+  }
+}
+
+/* ======================================================================
+ * MILESTONE 3 additions
+ * ====================================================================== */
+
+/* ---------- 7. Role badge ---------- */
+.role-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #4b5563;
+  color: #fff;
+}
+
+.role-badge.role-admin {
+  background: #b91c1c;
+}
+
+.role-badge.role-moderator {
+  background: #7c3aed;
+}
+
+.role-badge.role-user {
+  background: #0369a1;
+}
+
+.admin-link {
+  color: #93c5fd;
+  font-size: 0.9rem;
+}
+
+/* ---------- 8. Delete button and tampered messages ---------- */
+.btn-delete {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: var(--color-error);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  text-decoration: underline;
+}
+
+.message.tampered .message-text {
+  color: var(--color-error);
+  font-style: italic;
+}
+
+/* ---------- 9. Admin page ---------- */
+.admin-page {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.admin-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-link {
+  font-size: 0.9rem;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.users-table th,
+.users-table td {
+  text-align: left;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.users-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.btn-small {
+  width: auto;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Keep the role select and the Save button on one line */
+.role-actions {
+  white-space: nowrap;
+}
+
+.role-actions .role-select {
+  margin-right: 0.5rem;
+}
+
+.role-select {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-size: 0.85rem;
+}
+
+/* The row whose new role is being sent to the server */
+.users-table tr.saving {
+  background: #fef9c3;
+}

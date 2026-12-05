@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Chat | Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  <main class="card">
+    <header class="card-header">
+      <h1>Secure Chat</h1>
+      <p class="subtitle">Log in to continue</p>
+    </header>
+
+    <!-- LOGIN FORM
+         The ids (login-form, username, password, form-message) are used by js/login.js.
+         If you rename them, rename them in the JS file too. -->
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+        <!-- js/login.js switches the field between hidden and visible -->
+        <label class="checkbox"><input type="checkbox" id="show-password"> Show password</label>
+      </div>
+
+      <!-- Error / success messages are written here by JavaScript -->
+      <p id="form-message" class="form-message" role="alert"></p>
+
+      <button type="submit" class="btn btn-primary">Log in</button>
+    </form>
+
+    <p class="switch-link">
+      Don't have an account? <a href="signup.html">Sign up</a>
+    </p>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

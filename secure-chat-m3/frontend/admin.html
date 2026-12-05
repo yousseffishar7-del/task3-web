@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Chat | Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+
+  <main class="admin-card">
+    <header class="admin-header">
+      <h1>Admin panel</h1>
+      <a href="chat.html" class="back-link">Back to chat</a>
+    </header>
+
+    <p class="subtitle">Change the role of any user. You cannot change your own role.</p>
+
+    <!-- js/admin.js fills this message area and the table body -->
+    <p id="admin-message" class="form-message" role="alert"></p>
+
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Joined</th>
+          <th>Change role</th>
+        </tr>
+      </thead>
+      <tbody id="users-body">
+        <!-- One <tr> per user, created by admin.js. Example of one row:
+        <tr>
+          <td>omar</td>
+          <td><span class="role-badge role-user">user</span></td>
+          <td>30/11/2026</td>
+          <td>
+            <select> <option>user</option> <option>moderator</option> <option>admin</option> </select>
+            <button class="btn btn-small">Save</button>
+          </td>
+        </tr>
+        -->
+      </tbody>
+    </table>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

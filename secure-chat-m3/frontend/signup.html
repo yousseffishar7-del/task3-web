@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Chat | Sign up</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  <main class="card">
+    <header class="card-header">
+      <h1>Create an account</h1>
+      <p class="subtitle">Choose a strong password</p>
+    </header>
+
+    <!-- SIGNUP FORM: used by js/signup.js -->
+    <form id="signup-form" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" required>
+        <small class="hint">3 to 20 characters: letters, digits or _</small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password" required>
+
+        <!-- PASSWORD STRENGTH METER
+             js/signup.js should:
+               1. set the width of #strength-bar-fill (0% to 100%)
+               2. add ONE class to #strength-meter: "weak", "medium" or "strong"
+               3. write the text in #strength-text
+               4. fill #strength-feedback with <li> items (what is missing) -->
+        <div id="strength-meter" class="strength-meter">
+          <div class="strength-bar">
+            <div id="strength-bar-fill" class="strength-bar-fill"></div>
+          </div>
+          <span id="strength-text" class="strength-text">Strength: -</span>
+        </div>
+        <ul id="strength-feedback" class="strength-feedback"></ul>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm-password">Confirm password</label>
+        <input type="password" id="confirm-password" name="confirm-password" autocomplete="new-password" required>
+        <label class="checkbox"><input type="checkbox" id="show-password"> Show passwords</label>
+      </div>
+
+      <p id="form-message" class="form-message" role="alert"></p>
+
+      <button type="submit" class="btn btn-primary">Sign up</button>
+    </form>
+
+    <p class="switch-link">
+      Already have an account? <a href="index.html">Log in</a>
+    </p>
+  </main>
+
+  <script src="js/signup.js"></script>
+</body>
+</html>
